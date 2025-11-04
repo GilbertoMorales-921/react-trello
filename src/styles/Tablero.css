@@ -1,0 +1,121 @@
+.tablero-container {
+  min-height: 100vh;
+  background: linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.5)), 
+              url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=80') center/cover fixed;
+  padding: 0;
+  position: relative;
+}
+
+.tablero-header {
+  background: rgba(30, 33, 38, 0.4);
+  backdrop-filter: blur(15px);
+  padding: 12px 25px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.tablero-titulo {
+  color: #ffffff;
+  margin: 0;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.usuario-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.usuario-nombre {
+  color: #e0e0e0;
+  font-weight: 500;
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 6px 14px;
+  border-radius: 20px;
+}
+
+.btn-logout {
+  background: rgba(255, 71, 87, 0.9);
+  color: white;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 13px;
+  transition: all 0.3s;
+}
+
+.btn-logout:hover {
+  background: #ff4757;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(255, 71, 87, 0.4);
+}
+
+.nueva-tarea-wrapper {
+  background: rgba(30, 33, 38, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 15px 20px;
+  margin: 20px 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.columnas-container {
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  align-items: flex-start;
+  overflow-x: auto;
+  overflow-y: visible;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.columnas-container::-webkit-scrollbar {
+  height: 12px;
+}
+
+.columnas-container::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+}
+
+.columnas-container::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+}
+
+.columnas-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+@media (max-width: 768px) {
+  .columnas-container {
+    flex-direction: column;
+    overflow-x: visible;
+  }
+  
+  .tablero-header {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .tablero-titulo {
+    font-size: 18px;
+  }
+}
+
+

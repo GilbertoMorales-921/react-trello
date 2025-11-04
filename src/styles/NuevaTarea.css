@@ -1,0 +1,83 @@
+.nueva-tarea-container {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.nueva-tarea-input {
+  flex: 1;
+  min-width: 200px;
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+}
+
+.nueva-tarea-input::placeholder {
+  color: #666;
+}
+
+.nueva-tarea-input:focus {
+  outline: none;
+  border-color: #5BA4CF;
+  box-shadow: 0 0 0 2px rgba(91, 164, 207, 0.2);
+  background: #ffffff;
+}
+
+.nueva-tarea-fecha {
+  padding: 10px 14px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  font-size: 14px;
+  transition: all 0.3s;
+  background: rgba(255, 255, 255, 0.9);
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.nueva-tarea-fecha:focus {
+  outline: none;
+  border-color: #5BA4CF;
+  box-shadow: 0 0 0 2px rgba(91, 164, 207, 0.2);
+  background: #ffffff;
+}
+
+.nueva-tarea-button {
+  background: linear-gradient(135deg, #5BA4CF 0%, #4a8ab8 100%);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+
+.nueva-tarea-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(91, 164, 207, 0.4);
+  background: linear-gradient(135deg, #4a8ab8 0%, #3a7099 100%);
+}
+
+.nueva-tarea-button:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 480px) {
+  .nueva-tarea-container {
+    flex-direction: column;
+  }
+  
+  .nueva-tarea-button {
+    width: 100%;
+  }
+}
+
+

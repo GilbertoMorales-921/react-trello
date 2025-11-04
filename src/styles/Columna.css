@@ -1,0 +1,616 @@
+.columna {
+  background: rgba(20, 23, 28, 0.92);
+  backdrop-filter: blur(10px);
+  border-radius: 8px;
+  padding: 12px;
+  min-width: 280px;
+  max-width: 280px;
+  flex-shrink: 0;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.columna:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+}
+
+.columna.drag-over {
+  background: rgba(91, 164, 207, 0.2);
+  border: 2px dashed rgba(91, 164, 207, 0.6);
+  transform: scale(1.02);
+  box-shadow: 0 0 20px rgba(91, 164, 207, 0.4);
+}
+
+/* Colores por estado */
+.columna-pendiente {
+  border-left: 3px solid #E74C3C;
+}
+
+.columna-progreso {
+  border-left: 3px solid #F2C94C;
+}
+
+.columna-completada {
+  border-left: 3px solid #6FCF97;
+}
+
+.columna-titulo {
+  margin: 0 0 12px 0;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+  letter-spacing: 0.3px;
+}
+
+.columna-pendiente .columna-titulo {
+  color: #E74C3C;
+}
+
+.columna-progreso .columna-titulo {
+  color: #F2C94C;
+}
+
+.columna-completada .columna-titulo {
+  color: #6FCF97;
+}
+
+.tareas-count {
+  text-align: center;
+  color: #b3b3b3;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  padding: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 4px;
+}
+
+.tareas-lista {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  max-height: 600px;
+  padding-right: 4px;
+}
+
+.tareas-lista::-webkit-scrollbar {
+  width: 6px;
+}
+
+.tareas-lista::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.tareas-lista::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+}
+
+.tareas-lista::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.columna-vacia {
+  text-align: center;
+  padding: 20px;
+  color: #808080;
+  font-style: italic;
+  font-size: 13px;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 6px;
+  border: 2px dashed rgba(255, 255, 255, 0.1);
+  min-height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tarea-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 6px;
+  padding: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: all 0.2s ease;
+  animation: slideIn 0.3s ease;
+  cursor: grab;
+  position: relative;
+  display: flex;
+  gap: 8px;
+}
+
+.tarea-card:active {
+  cursor: grabbing;
+}
+
+.tarea-card.dragging {
+  opacity: 0.4;
+  transform: scale(0.95);
+}
+
+.tarea-drag-handle {
+  color: #999;
+  font-size: 18px;
+  cursor: grab;
+  display: flex;
+  align-items: center;
+  user-select: none;
+  padding: 0 4px;
+  transition: color 0.2s;
+  position: relative;
+  z-index: 2;
+}
+
+.tarea-drag-handle:hover {
+  color: #555;
+}
+
+.tarea-card:active .tarea-drag-handle {
+  cursor: grabbing;
+}
+
+.tarea-contenido {
+  flex: 1;
+  position: relative;
+  z-index: 2;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.tarea-card:hover {
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  transform: translateY(-1px);
+}
+
+.columna-pendiente .tarea-card {
+  border-left: 3px solid #E74C3C;
+}
+
+.columna-progreso .tarea-card {
+  border-left: 3px solid #F2C94C;
+}
+
+.columna-completada .tarea-card {
+  border-left: 3px solid #6FCF97;
+}
+
+.tarea-texto {
+  margin: 0 0 8px 0;
+  color: #1a1a1a;
+  font-size: 14px;
+  line-height: 1.4;
+  word-wrap: break-word;
+  font-weight: 500;
+}
+
+.tarea-fecha-entrega {
+  background: rgba(0, 0, 0, 0.05);
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 11px;
+  color: #555;
+  margin-bottom: 8px;
+  display: inline-block;
+  font-weight: 600;
+}
+
+.tarea-badge-urgencia {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ff5252 100%);
+  color: white;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  display: inline-block;
+  animation: pulsar 2s infinite;
+  box-shadow: 0 2px 8px rgba(255, 82, 82, 0.4);
+}
+
+@keyframes pulsar {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 2px 8px rgba(255, 82, 82, 0.4);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 4px 16px rgba(255, 82, 82, 0.6);
+  }
+}
+
+.tarea-urgente-hoy {
+  border: 4px solid #ff5252 !important;
+  background: linear-gradient(135deg, 
+    rgba(255, 180, 180, 0.95) 0%, 
+    rgba(255, 140, 140, 0.95) 100%);
+  animation: brillarUrgente 2s infinite, pulsoFondo 2s ease-in-out infinite;
+  box-shadow: 0 0 25px rgba(255, 82, 82, 0.7), 
+              inset 0 2px 4px rgba(255, 255, 255, 0.2),
+              inset 0 -2px 4px rgba(200, 0, 0, 0.2);
+  position: relative;
+  overflow: hidden;
+}
+
+.tarea-urgente-hoy::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent 0deg,
+    transparent 60deg,
+    rgba(255, 255, 255, 0.4) 90deg,
+    rgba(255, 82, 82, 0.6) 120deg,
+    rgba(255, 255, 255, 0.4) 150deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  animation: ruedaGiratoria 3s linear infinite;
+  pointer-events: none;
+}
+
+.tarea-urgente-hoy::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: inherit;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.tarea-urgente {
+  border: 4px solid #E74C3C !important;
+  background: linear-gradient(135deg, 
+    rgba(255, 200, 200, 0.95) 0%, 
+    rgba(255, 160, 160, 0.95) 100%);
+  box-shadow: 0 4px 12px rgba(231, 76, 60, 0.5),
+              inset 0 2px 3px rgba(255, 255, 255, 0.15),
+              inset 0 -2px 3px rgba(200, 40, 40, 0.15);
+  position: relative;
+  animation: latidoSuave 3s ease-in-out infinite;
+  overflow: hidden;
+}
+
+.tarea-urgente::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    transparent 0deg,
+    rgba(255, 255, 255, 0.2) 45deg,
+    rgba(231, 76, 60, 0.3) 90deg,
+    rgba(255, 255, 255, 0.2) 135deg,
+    transparent 180deg,
+    transparent 360deg
+  );
+  animation: ruedaGiratoria 4s linear infinite;
+  pointer-events: none;
+}
+
+.tarea-urgente::after {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: inherit;
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.tarea-vencida {
+  border: 4px solid #c62828 !important;
+  background: linear-gradient(135deg, 
+    rgba(255, 150, 150, 0.95) 0%, 
+    rgba(255, 120, 120, 0.95) 100%);
+  box-shadow: 0 4px 12px rgba(198, 40, 40, 0.6),
+              inset 0 2px 4px rgba(255, 200, 200, 0.2),
+              inset 0 -2px 4px rgba(150, 20, 20, 0.3);
+  position: relative;
+  opacity: 0.98;
+}
+
+.tarea-vencida::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 6px,
+      rgba(150, 20, 20, 0.15) 6px,
+      rgba(150, 20, 20, 0.15) 12px
+    );
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+.tarea-proxima {
+  border: 3px solid #E74C3C !important;
+  background: linear-gradient(135deg, 
+    rgba(255, 220, 220, 0.95) 0%, 
+    rgba(255, 190, 190, 0.95) 100%);
+  box-shadow: 0 3px 8px rgba(231, 76, 60, 0.4),
+              inset 0 1px 2px rgba(255, 255, 255, 0.1);
+  position: relative;
+}
+
+.tarea-proxima::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(231, 76, 60, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+  border-radius: 6px;
+}
+
+@keyframes brillarUrgente {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(255, 82, 82, 0.6), 
+                inset 0 2px 4px rgba(255, 255, 255, 0.2),
+                inset 0 -2px 4px rgba(200, 0, 0, 0.2);
+  }
+  50% {
+    box-shadow: 0 0 35px rgba(255, 82, 82, 0.9), 
+                inset 0 2px 4px rgba(255, 255, 255, 0.3),
+                inset 0 -2px 4px rgba(200, 0, 0, 0.3);
+  }
+}
+
+@keyframes pulsoFondo {
+  0%, 100% {
+    background: linear-gradient(135deg, 
+      rgba(255, 180, 180, 0.95) 0%, 
+      rgba(255, 140, 140, 0.95) 100%);
+  }
+  50% {
+    background: linear-gradient(135deg, 
+      rgba(255, 160, 160, 0.95) 0%, 
+      rgba(255, 120, 120, 0.95) 100%);
+  }
+}
+
+@keyframes latidoSuave {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.01);
+  }
+}
+
+@keyframes ruedaGiratoria {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.tarea-edicion-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.tarea-input-editar {
+  width: 100%;
+  padding: 8px;
+  border: 2px solid #5BA4CF;
+  border-radius: 6px;
+  font-size: 13px;
+  background: white;
+  color: #1a1a1a;
+}
+
+.tarea-input-editar:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(91, 164, 207, 0.2);
+}
+
+.tarea-fecha-editar {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 13px;
+  background: white;
+  color: #1a1a1a;
+  cursor: pointer;
+}
+
+.tarea-fecha-editar:focus {
+  outline: none;
+  border-color: #5BA4CF;
+  box-shadow: 0 0 0 2px rgba(91, 164, 207, 0.2);
+}
+
+.tarea-edicion-botones {
+  display: flex;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.btn-guardar-tarea {
+  background: #6FCF97;
+  color: white;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-guardar-tarea:hover {
+  background: #5ab67d;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(111, 207, 151, 0.4);
+}
+
+.btn-cancelar-tarea {
+  background: #e0e0e0;
+  color: #333;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-cancelar-tarea:hover {
+  background: #d0d0d0;
+  transform: translateY(-1px);
+}
+
+.btn-editar-tarea {
+  background: rgba(91, 164, 207, 0.2);
+  color: #2c6b8f;
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-editar-tarea:hover {
+  background: #5BA4CF;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(91, 164, 207, 0.3);
+}
+
+.tarea-botones {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.btn-mover {
+  background: rgba(0, 0, 0, 0.08);
+  border: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  color: #333;
+}
+
+.btn-mover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.btn-pendiente {
+  background: rgba(231, 76, 60, 0.2);
+  color: #c0392b;
+}
+
+.btn-pendiente:hover {
+  background: #E74C3C;
+  color: white;
+}
+
+.btn-progreso {
+  background: rgba(242, 201, 76, 0.2);
+  color: #b8941e;
+}
+
+.btn-progreso:hover {
+  background: #F2C94C;
+  color: #333;
+}
+
+.btn-completada {
+  background: rgba(111, 207, 151, 0.2);
+  color: #2d8257;
+}
+
+.btn-completada:hover {
+  background: #6FCF97;
+  color: white;
+}
+
+.btn-eliminar {
+  background: rgba(255, 71, 87, 0.15);
+  border: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 13px;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.btn-eliminar:hover {
+  background: #ff4757;
+  transform: scale(1.05);
+  box-shadow: 0 2px 4px rgba(255, 71, 87, 0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .columna {
+    min-width: 100%;
+    max-width: 100%;
+  }
+
+  .tarea-botones {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .btn-mover,
+  .btn-eliminar {
+    width: 100%;
+    text-align: center;
+    margin-left: 0;
+  }
+}
+

@@ -1,0 +1,181 @@
+.calendario-container {
+  background: rgba(30, 33, 38, 0.85);
+  backdrop-filter: blur(10px);
+  padding: 15px;
+  margin: 20px;
+  margin-left: auto;
+  margin-right: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  max-width: 350px;
+  width: fit-content;
+}
+
+.calendario-card {
+  width: 100%;
+}
+
+.calendario-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.calendario-titulo {
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  margin: 0;
+  letter-spacing: 0.3px;
+}
+
+.calendario-btn {
+  background: rgba(91, 164, 207, 0.2);
+  color: #5BA4CF;
+  border: 1px solid rgba(91, 164, 207, 0.3);
+  padding: 4px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+
+.calendario-btn:hover {
+  background: #5BA4CF;
+  color: white;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(91, 164, 207, 0.4);
+}
+
+.calendario-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 4px;
+}
+
+.calendario-dia-semana {
+  text-align: center;
+  font-weight: 700;
+  font-size: 10px;
+  color: #5BA4CF;
+  padding: 6px 0;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.calendario-dia {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 30px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.calendario-dia.vacio {
+  background: transparent;
+  cursor: default;
+}
+
+.calendario-dia.activo {
+  background: rgba(255, 255, 255, 0.08);
+  color: #e0e0e0;
+  cursor: pointer;
+}
+
+.calendario-dia.activo:hover {
+  background: rgba(91, 164, 207, 0.3);
+  color: #ffffff;
+  transform: scale(1.05);
+}
+
+.calendario-dia.con-tareas {
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.calendario-dia-numero {
+  font-size: 11px;
+}
+
+.calendario-dia-indicadores {
+  display: flex;
+  gap: 2px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  max-width: 100%;
+}
+
+.calendario-indicador {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+}
+
+.calendario-dia.hoy {
+  background: linear-gradient(135deg, #5BA4CF 0%, #4a8ab8 100%);
+  color: white;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(91, 164, 207, 0.5);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    box-shadow: 0 2px 8px rgba(91, 164, 207, 0.5);
+  }
+  50% {
+    box-shadow: 0 4px 12px rgba(91, 164, 207, 0.8);
+  }
+}
+
+.calendario-dia.hoy:hover {
+  background: linear-gradient(135deg, #4a8ab8 0%, #3a7099 100%);
+  transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .calendario-container {
+    margin: 15px;
+    padding: 12px;
+    max-width: 300px;
+  }
+
+  .calendario-titulo {
+    font-size: 13px;
+  }
+
+  .calendario-btn {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .calendario-dia-semana {
+    font-size: 9px;
+    padding: 5px 0;
+  }
+
+  .calendario-dia {
+    font-size: 10px;
+    min-width: 25px;
+  }
+
+  .calendario-grid {
+    gap: 3px;
+  }
+}
+
